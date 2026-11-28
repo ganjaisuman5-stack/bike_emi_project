@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bike EMI Payment</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#dbeafe,#eff6ff);
+    padding:20px;
+}
+
+header{
+    max-width:700px;
+    margin:auto;
+    background:#082449;
+    color:white;
+    text-align:center;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+header h1{
+    color:#ffcf24;
+    margin-bottom:8px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 5px 25px #0002;
+}
+
+h2{
+    text-align:center;
+    color:#0759a5;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    margin-top:7px;
+    border:1px solid #bbb;
+    border-radius:8px;
+    font-size:16px;
+}
+
+input:focus,select:focus{
+    outline:2px solid #0875d1;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:18px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.otp-btn{
+    background:#0875d1;
+}
+
+.verify-btn{
+    background:#159447;
+}
+
+.submit-btn{
+    background:#082449;
+    font-size:18px;
+}
+
+#otpSection{
+    display:none;
+    background:#edf6ff;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+#demoOTP{
+    color:#0759a5;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+#otpMessage{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.receipt{
+    display:none;
+    max-width:700px;
+    margin:30px auto;
+    background:white;
+    padding:30px;
+    border:2px solid #159447;
+    border-radius:18px;
+}
+
+.success{
+    text-align:center;
+    background:#e6f8ed;
+    color:#159447;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.receipt-row{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:13px 5px;
+    border-bottom:1px dashed #aaa;
+}
+
+.receipt-row span:first-child{
+    font-weight:bold;
+}
+
+.receipt-row span:last-child{
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+.total{
+    color:#0759a5;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.print-btn{
+    background:#159447;
+}
+
+.new-btn{
+    background:#0875d1;
+}
+
+footer{
+    text-align:center;
+    margin-top:25px;
+    color:#555;
+}
+
+@media(max-width:600px){
+
+    body{
+        padding:10px;
+    }
+
+    .container,
+    .receipt{
+        padding:20px;
+    }
+
+    .receipt-row{
+        font-size:14px;
+    }
+
+}
+
+@media print{
+
+    body{
+        background:white;
+    }
+
+    header,
+    .container,
+    footer{
+        display:none;
+    }
+
+    .receipt{
+        display:block !important;
+        margin:0;
+        border:none;
+    }
+
+    .print-btn,
+    .new-btn{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🏍️ BIKE EMI PAYMENT</h1>
+
+    <p>Online Bike EMI Registration</p>
+
+</header>
+
+
+<div class="container">
+
+<h2>Customer Registration</h2>
+
+<form id="bikeForm">
+
+
+<!-- CUSTOMER NAME -->
+
+<label>Customer Name</label>
+
+<input
+    type="text"
+    id="name"
+    placeholder="Enter customer name"
+    required
+>
+
+
+<!-- EMAIL -->
+
+<label>Email Address</label>
+
+<input
+    type="email"
+    id="email"
+    placeholder="Enter email address"
+    required
+>
+
+
+<!-- PHONE -->
+
+<label>Phone Number</label>
+
+<input
+    type="tel"
+    id="phone"
+    placeholder="Enter 10 digit phone number"
+    inputmode="numeric"
+    maxlength="10"
+    required
+>
+
+
+<!-- BIKE -->
+
+<label>Bike Name</label>
+
+<select id="bike" required>
+
+    <option value="">Select Bike</option>
+
+    <option value="Pulsar 150">
+        Pulsar 150
+    </option>
+
+    <option value="NS 200">
+        NS 200
+    </option>
+
+    <option value="MT 15">
+        MT 15
+    </option>
+
+    <option value="Apache RTR 160">
+        Apache RTR 160
+    </option>
+
+    <option value="Royal Enfield Classic 350">
+        Royal Enfield Classic 350
+    </option>
+
+</select>
+
+
+<!-- BIKE NUMBER -->
+
+<label>Bike Number</label>
+
+<input
+    type="text"
+    id="bikeNumber"
+    placeholder="Example: AP03AB1234"
+    required
+>
+
+
+<!-- FINAL AMOUNT -->
+
+<label>Final Bike Amount (₹)</label>
+
+<input
+    type="tel"
+    id="bill"
+    placeholder="Enter final amount"
+    min="20000"
+    required
+>
+
+
+<!-- MONTHLY EMI -->
+
+<label>Monthly EMI (₹)</label>
+
+<input
+    type="number"
+    id="emi"
+    value="5000"
+    readonly
+>
+
+
+<!-- OTP BUTTON -->
+
+<button
+    type="button"
+    class="otp-btn"
+    onclick="sendOTP()"
+>
+    📱 Send OTP
+</button>
+
+
+<!-- OTP -->
+
+<div id="otpSection">
+
+    <label>Enter OTP</label>
+
+    <input
+        type="text"
+        id="otpInput"
+        placeholder="Enter 6 digit OTP"
+        maxlength="6"
+        inputmode="numeric"
+    >
+
+    <p id="demoOTP"></p>
+
+    <button
+        type="button"
+        class="verify-btn"
+        onclick="verifyOTP()"
+    >
+        Verify OTP
+    </button>
+
+    <p id="otpMessage"></p>
+
+</div>
+
+
+<!-- SUBMIT -->
+
+<button
+    type="submit"
+    class="submit-btn"
+>
+    Submit & Generate Receipt
+</button>
+
+</form>
+
+</div>
+
+
+<!-- RECEIPT -->
+
+<div class="receipt" id="receipt">
+
+    <div class="success">
+
+        <h1>✅</h1>
+
+        <h2>Registration Successful!</h2>
+
+        <p>
+            Bike EMI registration completed successfully.
+        </p>
+
+    </div>
+
+
+    <h2>🏍️ BIKE EMI RECEIPT</h2>
+
+
+    <div class="receipt-row">
+        <span>Receipt Number</span>
+        <span id="rReceipt"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Date & Time</span>
+        <span id="rDate"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Customer Name</span>
+        <span id="rName"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Email</span>
+        <span id="rEmail"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Phone Number</span>
+        <span id="rPhone"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Bike Name</span>
+        <span id="rBike"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Bike Number</span>
+        <span id="rNumber"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Final Amount</span>
+        <span id="rBill"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Monthly EMI</span>
+        <span id="rEMI"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Total EMI Months</span>
+        <span id="rMonths"></span>
+    </div>
+
+
+    <div class="receipt-row total">
+        <span>Total Payable</span>
+        <span id="rTotal"></span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>OTP Verification</span>
+        <span style="color:green">
+            Verified ✓
+        </span>
+    </div>
+
+
+    <div class="receipt-row">
+        <span>Payment Status</span>
+        <span style="color:#b7791f">
+            Demo - Not Paid
+        </span>
+    </div>
+
+
+    <br>
+
+    <p style="text-align:center;color:green;font-weight:bold">
+
+        Thank You For Choosing Our Showroom! 🏍️
+
+    </p>
+
+
+    <button
+        class="print-btn"
+        onclick="window.print()"
+    >
+        🖨️ Print / Download Receipt
+    </button>
+
+
+    <button
+        class="new-btn"
+        onclick="location.reload()"
+    >
+        New Registration
+    </button>
+
+</div>
+
+
+<footer>
+
+<p>© 2026 Bike EMI Payment</p>
+
+</footer>
+
+
+<script>
+
+/* PHONE NUMBER */
+
+document
+.getElementById("phone")
+.addEventListener("input", function(){
+
+    this.value = this.value
+        .replace(/\D/g,"")
+        .slice(0,10);
+
+});
+
+
+/* OTP */
+
+let generatedOTP = "";
+
+let otpVerified = false;
+
+
+/* SEND OTP */
+
+function sendOTP(){
+
+    let phone =
+        document.getElementById("phone").value;
+
+    if(!/^[6-9]\d{9}$/.test(phone)){
+
+        alert(
+            "Please enter valid 10 digit phone number!"
+        );
+
+        return;
+    }
+
+    generatedOTP =
+        Math.floor(
+            100000 +
+            Math.random() * 900000
+        ).toString();
+
+    otpVerified = false;
+
+    document
+    .getElementById("otpSection")
+    .style.display = "block";
+
+    document
+    .getElementById("demoOTP")
+    .innerText =
+        "Demo OTP: " + generatedOTP;
+
+    document
+    .getElementById("otpMessage")
+    .innerText = "";
+
+}
+
+
+/* VERIFY OTP */
+
+function verifyOTP(){
+
+    let enteredOTP =
+        document.getElementById("otpInput").value;
+
+    if(
+        enteredOTP === generatedOTP &&
+        generatedOTP !== ""
+    ){
+
+        otpVerified = true;
+
+        document
+        .getElementById("otpMessage")
+        .innerText =
+            "✅ OTP Verified Successfully!";
+
+        document
+        .getElementById("otpMessage")
+        .style.color = "green";
+
+    }
+
+    else{
+
+        otpVerified = false;
+
+        document
+        .getElementById("otpMessage")
+        .innerText =
+            "❌ Wrong OTP!";
+
+        document
+        .getElementById("otpMessage")
+        .style.color = "red";
+
+    }
+
+}
+
+
+/* FORM SUBMIT */
+
+document
+.getElementById("bikeForm")
+.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+
+    let name =
+        document.getElementById("name").value.trim();
+
+    let email =
+        document.getElementById("email").value.trim();
+
+    let phone =
+        document.getElementById("phone").value;
+
+    let bike =
+        document.getElementById("bike").value;
+
+    let bikeNumber =
+        document.getElementById("bikeNumber").value.trim();
+
+    let bill =
+        Number(
+            document.getElementById("bill").value
+        );
+
+    let emi = 5000;
+
+
+    if(!/^[6-9]\d{9}$/.test(phone)){
+
+        alert("Enter valid mobile number!");
+
+        return;
+    }
+
+
+    if(!otpVerified){
+
+        alert("Please verify OTP first!");
+
+        return;
+    }
+
+
+    if(bill <= 0){
+
+        alert("Enter valid final amount!");
+
+        return;
+    }
+
+
+    /* EMI CALCULATION */
+
+    let months =
+        Math.ceil(bill / emi);
+
+
+    let lastEMI =
+        bill - (emi * (months - 1));
+
+
+    /* RECEIPT NUMBER */
+
+    let receiptNumber =
+        "BIKE" + Date.now();
+
+
+    /* DATE */
+
+    let date =
+        new Date().toLocaleString("en-IN");
+
+
+    /* RECEIPT DATA */
+
+    document.getElementById("rReceipt").innerText =
+        receiptNumber;
+
+    document.getElementById("rDate").innerText =
+        date;
+
+    document.getElementById("rName").innerText =
+        name;
+
+    document.getElementById("rEmail").innerText =
+        email;
+
+    document.getElementById("rPhone").innerText =
+        phone;
+
+    document.getElementById("rBike").innerText =
+        bike;
+
+    document.getElementById("rNumber").innerText =
+        bikeNumber;
+
+    document.getElementById("rBill").innerText =
+        "₹ " + bill.toLocaleString("en-IN");
+
+    document.getElementById("rEMI").innerText =
+        "₹ " + emi.toLocaleString("en-IN");
+
+    document.getElementById("rMonths").innerText =
+        months + " Months";
+
+    document.getElementById("rTotal").innerText =
+        "₹ " + bill.toLocaleString("en-IN");
+
+
+    /* SHOW RECEIPT */
+
+    document
+    .getElementById("receipt")
+    .style.display = "block";
+
+
+    document
+    .getElementById("receipt")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+
+    alert(
+        "🎉 Registration Successful! Receipt Generated!"
+    );
+
+});
+
+</script>
+
+</body>
+</html>
